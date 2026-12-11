@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+config/config.env
+
+# dependencies
+node_modules/
+
+# logs
+*.log
+
+# temporary uploads (express-fileupload)
+tmp/*
+!tmp/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*

@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.9rem;
+  --radius-2xl: 1.25rem;
+}
+
+/* same colours as the original BookStore design */
+:root {
+  --background: oklch(100% 0 0);
+  --foreground: oklch(25% 0.03 260);
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(25% 0.03 260);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(25% 0.03 260);
+  --primary: oklch(58% 0.23 18);
+  --primary-foreground: oklch(98% 0.01 18);
+  --secondary: oklch(32% 0.05 265);
+  --secondary-foreground: oklch(97% 0.01 265);
+  --muted: oklch(97.5% 0.005 80);
+  --muted-foreground: oklch(50% 0.02 260);
+  --accent: oklch(78% 0.15 75);
+  --accent-foreground: oklch(25% 0.05 75);
+  --destructive: oklch(62% 0.22 25);
+  --success: oklch(68% 0.16 155);
+  --warning: oklch(82% 0.17 85);
+  --info: oklch(68% 0.14 240);
+  --border: oklch(92% 0.01 80);
+  --input: oklch(88% 0.01 80);
+  --ring: oklch(58% 0.23 18 / 45%);
+}
+
+.dark {
+  --background: oklch(21% 0.03 265);
+  --foreground: oklch(93% 0.01 265);
+  --card: oklch(21% 0.03 265);
+  --card-foreground: oklch(93% 0.01 265);
+  --popover: oklch(24% 0.03 265);
+  --popover-foreground: oklch(93% 0.01 265);
+  --primary: oklch(66% 0.21 18);
+  --primary-foreground: oklch(15% 0.03 18);
+  --secondary: oklch(70% 0.08 265);
+  --secondary-foreground: oklch(15% 0.03 265);
+  --muted: oklch(18% 0.03 265);
+  --muted-foreground: oklch(70% 0.02 265);
+  --accent: oklch(80% 0.14 75);
+  --accent-foreground: oklch(20% 0.05 75);
+  --destructive: oklch(68% 0.2 25);
+  --success: oklch(72% 0.15 155);
+  --warning: oklch(82% 0.16 85);
+  --info: oklch(70% 0.13 240);
+  --border: oklch(30% 0.03 265);
+  --input: oklch(34% 0.03 265);
+  --ring: oklch(66% 0.21 18 / 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+/* horizontal rows of books (scroll + snap) */
+.snap-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.25rem 0.25rem 1rem;
+  scrollbar-width: thin;
+}
+.snap-row > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* small animations used by sheets, menus and the top loading bar */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes loading-bar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+.animate-fade-in { animation: fade-in 0.2s ease-out; }
+.animate-slide-in-right { animation: slide-in-right 0.25s ease-out; }
+.animate-slide-in-left { animation: slide-in-left 0.25s ease-out; }
+.animate-pop-in { animation: pop-in 0.15s ease-out; }
+.animate-loading-bar { animation: loading-bar 1.1s ease-in-out infinite; }
+
+/* notification (sonner) design: rounded card, coloured left edge, same fonts */
+[data-sonner-toaster] {
+  --width: 380px;
+  font-family: var(--font-sans);
+}
+[data-sonner-toast] {
+  border-radius: 0.9rem !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.25) !important;
+  border-left-width: 4px !important;
+  padding: 0.85rem 1rem !important;
+  gap: 0.6rem !important;
+}
+[data-sonner-toast][data-type="success"] { border-left-color: var(--success) !important; }
+[data-sonner-toast][data-type="error"] { border-left-color: var(--destructive) !important; }
+[data-sonner-toast][data-type="warning"] { border-left-color: var(--warning) !important; }
+[data-sonner-toast][data-type="info"] { border-left-color: var(--info) !important; }
+[data-sonner-toast][data-type="loading"] { border-left-color: var(--primary) !important; }
+[data-sonner-toast] [data-title] { font-weight: 600; font-size: 0.9rem; }
+[data-sonner-toast] [data-description] { color: var(--muted-foreground) !important; font-size: 0.8rem; }
+[data-sonner-toast] [data-button] { border-radius: 0.5rem !important; font-weight: 600; }
+[data-sonner-toast] [data-button][data-action] {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+[data-sonner-toast] [data-button][data-cancel] {
+  background: var(--muted) !important;
+  color: var(--foreground) !important;
+}

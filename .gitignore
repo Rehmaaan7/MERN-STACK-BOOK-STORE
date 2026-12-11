@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+server/config/config.env
+server/tmp/*
+!server/tmp/.gitkeep
+*.log
