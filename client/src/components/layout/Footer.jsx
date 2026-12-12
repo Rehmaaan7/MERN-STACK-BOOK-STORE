@@ -62,9 +62,9 @@ const Footer = () => (
       <div>
         <h4 className="mb-3 font-semibold">Contact</h4>
         <ul className="space-y-2 text-sm text-muted-foreground">
-          <li className="flex items-center gap-2"><MapPin size={14} /> Islamabad, Pakistan</li>
-          <li className="flex items-center gap-2"><Phone size={14} /> +92 300 0000000</li>
-          <li className="flex items-center gap-2"><Mail size={14} /> hello@bookstore.com</li>
+          <li className="flex items-center gap-2"><MapPin size={14} /> swat, Pakistan</li>
+          <li className="flex items-center gap-2"><Phone size={14} /> +92 345 0422656</li>
+          <li className="flex items-center gap-2"><Mail size={14} /> rehmaaan.7@gmail.com</li>
           <li><Link className="text-primary hover:underline" to="/contact">Send us a message</Link></li>
         </ul>
       </div>
