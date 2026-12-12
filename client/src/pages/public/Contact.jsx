@@ -64,8 +64,8 @@ const Contact = () => {
         <aside className="space-y-4 rounded-xl border border-border bg-muted/50 p-6 text-sm">
           <p className="flex gap-3"><MapPin className="shrink-0 text-primary" size={18} /> Blue Area, Swat, Pakistan</p>
           <p className="flex gap-3"><Phone className="shrink-0 text-primary" size={18} /> +92 345 0422656</p>
-          <p className="flex gap-3"><Mail className="shrink-0 text-primary" size={18} /> rehmaaan.7@gmail.com</p>
-          <p className="flex gap-3"><Clock className="shrink-0 text-primary" size={18} /> Mon–Sat, 10:00 – 18:00</p>
+          <p className="flex gap-3"><Mail className="shrink-0 text-primary" size={18} /> rehmaaan.7@gmail.com </p>
+          <p className="flex gap-3"><Clock className="shrink-0 text-primary" size={18} /> Mon–Sat, 10:00 – 18:00 </p>
         </aside>
       </div>
     </>
