@@ -62,14 +62,18 @@ export const logIn = asyncHandler(async (req, res, next) => {
   return generateJsonWebToken(user, `welcome back ${user.fullName}`, 200, res);
 });
 
+// userController.js
 export const logOut = asyncHandler(async (req, res, next) => {
+  const isProduction = process.env.NODE_ENV === "production";
+
   return res
-    .cookie("token", "", {
-      expires: new Date(0),
+    .clearCookie("token", {
       httpOnly: true,
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      secure: process.env.NODE_ENV === "production",
+      sameSite: isProduction ? "none" : "lax",
+      secure: isProduction,
+      path: "/",
     })
+    .status(200)
     .json({
       success: true,
       message: "logged out",

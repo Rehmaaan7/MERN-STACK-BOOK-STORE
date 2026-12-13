@@ -32,16 +32,18 @@ export const userApi = createApi({
     }),
 
     logOut: builder.mutation({
-      query: () => ({ url: "/logout", method: "GET" }),
-      async onQueryStarted(arg, { queryFulfilled, dispatch }) {
-        try {
-          await queryFulfilled;
-        } finally {
-          dispatch(userLoggedOut());
-          dispatch(userApi.util.resetApiState());
-        }
-      },
-    }),
+  query: () => ({ url: "/logout", method: "POST" }),
+  async onQueryStarted(arg, { queryFulfilled, dispatch }) {
+    try {
+      await queryFulfilled;
+    } finally {
+      dispatch(userLoggedOut());
+      dispatch(
+        userApi.util.updateQueryData("getCurrentUser", undefined, () => null),
+      );
+    }
+  },
+}),
 
     getCurrentUser: builder.query({
       query: () => ({ url: "/current/profile", method: "GET" }),

@@ -27,7 +27,7 @@ router.post("/forgot/password", authLimiter, forgotPassword);
 router.post("/reset/password/:token", authLimiter, resetPassword);
 
 // logged in users (customer, seller, admin)
-router.get("/logout", isAuthenticated, logOut);
+router.post("/logout", logOut);
 router.get("/current/profile", isAuthenticated, getUserInfo);
 router.put("/update/profile", isAuthenticated, updateUser);
 router.put("/update/password", isAuthenticated, changePassword);
